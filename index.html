@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cellular Automata: Generación de Cuevas</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Generación procedural</p>
+          <h1>Cellular Automata para cuevas</h1>
+          <p class="lead">
+            La demo enseña el flujo completo: ruido inicial, conteo de vecinos
+            pared, aplicación de la regla y suavizado tras varias iteraciones.
+          </p>
+          <div class="legend">
+            <span><i class="swatch wall"></i>Pared</span>
+            <span><i class="swatch empty"></i>Vacío</span>
+            <span><i class="swatch selected"></i>Celda inspeccionada</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel controls-panel">
+          <div class="panel-header">
+            <h2>Parámetros</h2>
+            <p>Mapa fijo de 80x60. Ajusta el ruido inicial y ejecuta el autómata.</p>
+          </div>
+
+          <div class="control-grid">
+            <label>
+              <span>% pared inicial</span>
+              <input id="fillInput" type="range" min="20" max="65" value="45" />
+              <strong id="fillValue">45%</strong>
+            </label>
+            <label>
+              <span>Iteraciones objetivo</span>
+              <input id="iterationsInput" type="range" min="1" max="8" value="5" />
+              <strong id="iterationsValue">5</strong>
+            </label>
+            <label>
+              <span>Regla</span>
+              <select id="ruleSelect">
+                <option value="classic">Clásica (>= 5 pared)</option>
+                <option value="fourFive">4-5 rule</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="checkbox-row">
+            <input id="borderWallsInput" type="checkbox" checked />
+            <span>Forzar bordes como pared</span>
+          </label>
+
+          <div class="button-row">
+            <button id="randomizeBtn" class="primary">Generar mapa</button>
+            <button id="stepBtn">1 iteración</button>
+            <button id="playBtn">Reproducir</button>
+            <button id="resetBtn">Volver al inicial</button>
+          </div>
+
+          <div class="stats-grid">
+            <article>
+              <span>Iteración actual</span>
+              <strong id="iterationStat">0</strong>
+            </article>
+            <article>
+              <span>Celdas pared</span>
+              <strong id="wallStat">0</strong>
+            </article>
+            <article>
+              <span>Celdas vacías</span>
+              <strong id="emptyStat">0</strong>
+            </article>
+            <article>
+              <span>Vecinos pared</span>
+              <strong id="neighborStat">-</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel visual-panel">
+          <div class="panel-header">
+            <h2>Mapa principal</h2>
+            <p>
+              Haz clic o pasa el ratón por una celda para inspeccionar sus 8
+              vecinos y ver el resultado de la siguiente iteración.
+            </p>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="mapCanvas" width="1280" height="960"></canvas>
+          </div>
+          <p class="hint">
+            Las celdas del borde cuentan como pared cuando la opción está activa,
+            que es la configuración típica en generación de cuevas.
+          </p>
+        </section>
+
+        <aside class="panel inspector-panel">
+          <div class="panel-header">
+            <h2>Inspector</h2>
+            <p>Explica la decisión local de la celda seleccionada.</p>
+          </div>
+
+          <div class="inspector-card">
+            <div class="inspector-head">
+              <strong id="cellLabel">Sin selección</strong>
+              <span id="cellStateBadge" class="badge neutral">Esperando</span>
+            </div>
+            <p id="decisionText">
+              Selecciona una celda para ver su conteo de vecinos pared y su
+              estado en la siguiente iteración.
+            </p>
+            <div id="miniGrid" class="mini-grid" aria-label="Vecindario 3x3"></div>
+          </div>
+
+          <div class="timeline-block">
+            <div class="panel-header compact">
+              <h3>Evolución</h3>
+              <p>Miniaturas de cada estado generado.</p>
+            </div>
+            <div id="timeline" class="timeline"></div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
